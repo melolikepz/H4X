@@ -260,6 +260,9 @@ make qemu-smoke
 The smoke test boots the kernel, exercises file commands, timers, process
 inspection, nested shells, history, and clean shutdown.
 
+The implementation notes and reproducible test results for the `getppid`
+assignment are documented in [GETPPID_REPORT.md](GETPPID_REPORT.md).
+
 ## Design notes
 
 `kernel/main.c` initializes the major kernel subsystems in a readable order.
