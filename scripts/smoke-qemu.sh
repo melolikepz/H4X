@@ -9,7 +9,7 @@ make >/dev/null
 set +e
 (
   sleep 0.4
-  printf 'help\nhello\nwelcome\nls\nmkdir smoke\ncd smoke\npwd\ncd ..\necho smoke-ok\nuptime\nsleep 1\nps\nhistory\nshell\nps\nhistory\nshell\nps\nhistory\nsleep 1\nexit\nhistory\nexit\nhistory\nexit\n'
+  printf 'help\nhello\nwelcome\nls\nmkdir smoke\ncd smoke\npwd\ncd ..\necho smoke-ok\nuptime\nsleep 1\nps\ngetppid\nhistory\nshell\nps\ngetppid\nhistory\nshell\nps\nhistory\nsleep 1\nexit\nhistory\nexit\nhistory\nexit\n'
 ) | timeout 10 qemu-system-riscv64 \
     -machine virt -bios none -kernel build/kernel.elf \
     -nographic -monitor none -serial stdio >"$out" 2>&1
@@ -31,6 +31,8 @@ grep -q "hello from a C program inside H4X" "$out"
 grep -q "H4X\[1\]:/smoke\$ pwd" "$out"
 grep -q "smoke-ok" "$out"
 grep -q "PID  STATE" "$out"
+grep -q "getppid: parent pid = 1" "$out"
+grep -q "getppid: parent pid = 2" "$out"
 grep -q "sleep: awake" "$out"
 grep -q "Active shell levels: 2" "$out"
 grep -q "Active shell levels: 3" "$out"

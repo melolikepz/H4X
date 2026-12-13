@@ -221,6 +221,7 @@ welcome
 hello [NAME]
 rm PATH
 ps
+getppid
 sleep TICKS
 uptime
 history
@@ -234,6 +235,9 @@ exit
 program linked into the image; it prints a greeting and optionally a name.
 
 `sleep` pauses the current process for the requested number of timer ticks.
+`getppid` invokes the `getppid` system call and prints the current process's
+parent process identifier. In the initial shell this is the init process; in a
+nested shell it is the shell that created it.
 The `shell` command creates a nested shell process. Each nested shell has its
 own process identifier and prompt level. `history` displays the active shell
 levels and their process identifiers. `exit` leaves the current nested shell
